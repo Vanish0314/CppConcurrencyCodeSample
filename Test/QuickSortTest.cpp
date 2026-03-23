@@ -26,6 +26,7 @@ TEST(ParallelQuickSortTest, SortList) {
     std::list<int> input = {5, 3, 8, 1, 9, 2, 7, 4, 6};
     std::list<int> expected = {1, 2, 3, 4, 5, 6, 7, 8, 9};
     
+    // 修正函数名大小写
     auto result = Vanish::ParallelQuickSort(input);
     EXPECT_EQ(result, expected);
 }

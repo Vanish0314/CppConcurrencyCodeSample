@@ -3,6 +3,11 @@ add_rules("mode.debug", "mode.release")
 -- 设置全局编译标准
 set_languages("c++20")
 
+-- 强制 MSVC 使用 UTF-8 编码，解决中文乱码和 C4819/C2001 错误
+if is_plat("windows") then
+    add_cxflags("/utf-8")
+end
+
 -- GoogleTest 依赖声明
 add_requires("gtest")
 
@@ -27,7 +32,6 @@ target("Test")
     set_kind("binary")
     add_files("Test/*.cpp")
     add_deps("Lib")
-    -- 链接 gtest 和 gtest_main，后者会自动提供 main() 入口
     add_packages("gtest")
     if is_plat("windows") then
         add_syslinks("user32")

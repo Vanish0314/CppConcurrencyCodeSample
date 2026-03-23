@@ -1,25 +1,37 @@
-/*
- * --------------------------------------------------------------------------------
- * Copyright (c) 2025 Vanishing Games. All Rights Reserved.
- * @Author: VanishXiao
- * @Date: 2026-03-23 10:38:41
- * @LastEditTime: 2026-03-23 10:42:56
- * --------------------------------------------------------------------------------
- */
 #include <iostream>
 #include <list>
+#include <iterator>
 #include "QuickSortParalle.hpp"
 
-int main() {
-    std::list<int> data = {10, 5, 2, 7, 3, 9, 1, 4, 8, 6};
-    std::cout << "Original: ";
-    for (int x : data) std::cout << x << " ";
-    std::cout << std::endl;
+/**
+ * @file main.cpp
+ * @brief 交互式快排示例程序
+ */
 
+int main() {
+    std::list<int> data;
+    
+    std::cout << "请输入一组整数（空格分隔，按 Ctrl+Z 然后回车结束输入）：" << std::endl;
+
+    int val;
+    while (std::cin >> val) {
+        data.push_back(val);
+    }
+
+    if (data.empty()) {
+        std::cout << "未读取到有效数据。" << std::endl;
+        return 0;
+    }
+
+    std::cout << "读取完成，共 " << data.size() << " 个元素。正在排序..." << std::endl;
+
+    // 修正函数名大小写：Vanish::ParallelQuickSort
     auto sorted = Vanish::ParallelQuickSort(data);
 
-    std::cout << "Sorted:   ";
-    for (int x : sorted) std::cout << x << " ";
+    std::cout << "排序结果: ";
+    for (int x : sorted) {
+        std::cout << x << " ";
+    }
     std::cout << std::endl;
 
     return 0;
