@@ -1,21 +1,34 @@
 #include <iostream>
 #include <list>
 #include <iterator>
+#include <string>
 #include "QuickSortParalle.hpp"
 
-/**
- * @file main.cpp
- * @brief 交互式快排示例程序
- */
+// Windows 平台下用于设置控制台编码
+#ifdef _WIN32
+#include <windows.h>
+#endif
 
 int main() {
-    std::list<int> data;
-    
-    std::cout << "请输入一组整数（空格分隔，按 Ctrl+Z 然后回车结束输入）：" << std::endl;
+    // 修复 Windows 控制台中文乱码：将控制台输入输出设置为 UTF-8
+#ifdef _WIN32
+    SetConsoleOutputCP(CP_UTF8);
+    SetConsoleCP(CP_UTF8);
+#endif
 
-    int val;
-    while (std::cin >> val) {
-        data.push_back(val);
+    std::list<long long> data;
+    
+    std::cout << "请输入一组整数（空格分隔）。输入非数字字符（如 'q'）并回车结束输入：" << std::endl;
+
+    std::string input;
+    while (std::cin >> input) {
+        try {
+            // 使用 stoll 支持更大的数字
+            long long val = std::stoll(input);
+            data.push_back(val);
+        } catch (...) {
+            break;
+        }
     }
 
     if (data.empty()) {
@@ -25,11 +38,10 @@ int main() {
 
     std::cout << "读取完成，共 " << data.size() << " 个元素。正在排序..." << std::endl;
 
-    // 修正函数名大小写：Vanish::ParallelQuickSort
     auto sorted = Vanish::ParallelQuickSort(data);
 
     std::cout << "排序结果: ";
-    for (int x : sorted) {
+    for (auto x : sorted) {
         std::cout << x << " ";
     }
     std::cout << std::endl;
