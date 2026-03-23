@@ -1,0 +1,6 @@
+[
+{
+  "directory": "c:\\Users\\20131\\Desktop\\Workplace\\CppConcurrency",
+  "arguments": ["C:\\Program Files\\LLVM\\bin\\clang.exe", "-c", "-Qunused-arguments", "-m64", "--target=x86_64-windows-msvc", "-target", "x86_64-windows-msvc", "-Ibuild\\.gens\\CppConcurrency\\windows\\x64\\platform\\windows\\idl", "-fexceptions", "-fcxx-exceptions", "-o", "build\\.objs\\CppConcurrency\\windows\\x64\\src\\main.cpp.obj", "src\\main.cpp"],
+  "file": "src\\main.cpp"
+}]
