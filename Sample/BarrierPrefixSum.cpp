@@ -1,8 +1,15 @@
+/*
+ * --------------------------------------------------------------------------------
+ * Copyright (c) 2025 Vanishing Games. All Rights Reserved.
+ * @Author: VanishXiao
+ * @Date: 2026-03-31 11:41:53
+ * @LastEditTime: 2026-03-31 11:46:30
+ * --------------------------------------------------------------------------------
+ */
 #include <iostream>
 #include <vector>
 #include <thread>
 #include <algorithm>
-#include <cmath>
 #include "Barrier.hpp"
 
 #ifdef _WIN32
@@ -49,11 +56,12 @@ void parallel_prefix_sum(std::vector<int>& data) {
             std::swap(src, dst);
 
             // --- 动态退出优化 ---
-            // 步进倍增算法中，随着轮次增加，前面的一些元素会提前确定最终值。
-            // 例如：第0轮后 data[0] 稳，第1轮后 data[0..1] 稳，第2轮后 data[0..3] 稳...
-            // 剩下的线程中，如果 id < (stride << 1)，说明我这辈子再也不用工作了
             if (id < (stride << 1)) {
-                // 告诉屏障：以后不用等我了
+                // 如果结果此时在 buffer 数组里（即 src 指向 buffer）
+                // 必须拷回 data，因为 main 函数最后只打印 data
+                if (src == buffer.data()) {
+                    data[id] = buffer[id];
+                }
                 b.done_waiting();
                 return; 
             }

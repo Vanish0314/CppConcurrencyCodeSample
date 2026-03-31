@@ -1,18 +1,8 @@
 /*
- * --------------------------------------------------------------------------------
- * Copyright (c) 2025 Vanishing Games. All Rights Reserved.
- * @Author: VanishXiao
- * @Date: 2026-03-31 11:38:46
- * @LastEditTime: 2026-03-31 11:41:57
- * --------------------------------------------------------------------------------
- */
-/*
  * 示例：前缀和 - 面向 CPU 的数据块流水线 (Two-Pass Parallel Scan)
  * 这种方法适合 CPU：通过分块减少线程间竞争，利用局部性。
  */
-#include <chrono>
 #include <iostream>
-#include <numeric>
 #include <thread>
 #include <vector>
 
