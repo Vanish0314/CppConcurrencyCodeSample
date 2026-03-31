@@ -1,4 +1,12 @@
 /*
+ * --------------------------------------------------------------------------------
+ * Copyright (c) 2025 Vanishing Games. All Rights Reserved.
+ * @Author: VanishXiao
+ * @Date: 2026-03-31 11:38:56
+ * @LastEditTime: 2026-03-31 11:45:42
+ * --------------------------------------------------------------------------------
+ */
+/*
  * 示例：前缀和 - 面向 GPU 的步进倍增法 (Hillis-Steele Scan Simulation)
  * 这种方法适合 GPU：通过 log2(N) 次同步步进完成，核心越多越快。
  */
@@ -33,7 +41,7 @@ void gpu_sim_prefix_sum(std::vector<int>& data) {
         for (size_t t = 0; t < num_threads; ++t) {
             threads.emplace_back([&, t, offset]() {
                 size_t start = t * grain_size;
-                size_t end = std::min(start + grain_size, n);
+                size_t end = std::min<>(start + grain_size, n);
                 
                 for (size_t i = start; i < end; ++i) {
                     if (i >= offset) {
